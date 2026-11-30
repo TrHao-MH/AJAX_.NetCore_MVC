@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Monhoc>
+
+<a class="btn btn-primary" href="#formAdd">Thêm</a>
+<table class="table">
+	<thead>
+		<th>STT</th>
+		<th>Mã môn học</th>
+		<th>Tên</th>
+		<th>Số tiết</th>
+		<th></th>
+	</thead>
+	@{
+		int stt = 1;
+	}
+	@foreach (Monhoc item in Model)
+	{
+		<tr>
+			<td>@(stt++)</td>
+			<td>@item.Msmh</td>
+			<td>@item.Tenmh</td>
+			<td>@item.Sotiet</td>
+			<td>
+				<input type="button" class="btn btn-primary" value="Xóa" onclick="xoaMonHoc('@item.Msmh')">
+			</td>
+		</tr>
+	}
+</table>

@@ -1,0 +1,71 @@
+﻿@model CMonHoc
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>Thêm môn học</h1>
+<form id="formAdd">
+	<div class="mb-3">
+		<div asp-validation-summary="ModelOnly" class="text-bg-danger"></div>
+	</div>
+	<div class="mb-3">
+		<label class="form-label" asp-for="Msmh"></label>
+		<input class="form-control" id="Msmh" />
+		<span class="text-danger" id="err_Msmh"></span>
+	</div>
+	<div class="mb-3">
+		<label class="form-label" asp-for="Tenmh"></label>
+		<input class="form-control" id="Tenmh" />
+		<span class="text-danger" id="err_Tenmh"></span>
+	</div>
+	<div class="mb-3">
+		<label class="form-label" asp-for="Sotiet"></label>
+		<input class="form-control" id="Sotiet" />
+		<span class="text-danger" id="err_Sotiet"></span>
+	</div>
+	<div>
+		<input class="btn btn-primary" onclick="themMonHoc()" value="Thêm" type="button">
+	</div>
+</form>
+<h3>Danh sách môn học</h3>
+<body onload="loadMonHoc()">
+	<div id="list_monhoc"></div>
+</body>
+
+<script>
+	async function xoaMonHoc(id){
+		const kt=confirm("Bạn có chắc xóa môn học này?");
+		if(!kt) return;
+		try {
+			const response = await fetch("/MonHocAJAX/Xoa_MonHoc/" + encodeURIComponent(id));
+			const result = await response.json();
+			alert(result.message);
+			if (result.success) await loadMonHoc();
+		} catch {
+			alert("Không thể kết nối đến máy chủ.");
+		}
+	}
+	async function themMonHoc(){
+		let form = document.forms["formAdd"];
+		let data={msmh:form["Msmh"].value,
+					tenmh:form["Tenmh"].value,
+					sotiet:form["Sotiet"].value};
+		try{
+			const res = await fetch("/MonHocAJAX/Them_MonHoc",{method:'POST',headers:{'Content-type':'application/json'},body:JSON.stringify(data)});
+			const result = await res.json();
+			alert(result.message);
+			if (result.success) await loadMonHoc();
+		} catch{
+			alert("Không thể kết nối đến máy chủ.");
+		}
+	}
+	async function loadMonHoc()
+	{
+		let x = await fetch("/MonHocAJAX/XemDS_MonHoc");
+		if(x.ok){
+			document.getElementById("list_monhoc").innerHTML=await x.text();
+			return;
+		}else alert("Không nhận được phản hồi");
+		
+	}
+		
+</script>
